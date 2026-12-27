@@ -1,0 +1,109 @@
+# Sága's repository improvement ideas
+
+**Sága | RuneForgeAI Research Skald**
+
+Cumulative dated proposals from read-only daily repository reviews. These are suggested improvements, not accepted implementation plans, observed incidents, or tests already performed. Historical pins are provided where available; omitted pins were not recorded in the staged section. A short list or no qualifying proposal reflects review and evidence limits.
+
+## 2026-12-16
+
+Head `1349d76e`; scope: doctor, subset builder, schema, paths, performance tracker and load harness.
+
+1. forge_doctor.audit_headlines: attach evidence origin to pass/unavailable/failure; test JSON schema.
+2. _run_heal: add no-write preview; compare temporary profile bytes.
+3. EdgeSubsetBuilder.build: manifest source, profile and entity budget; require stable replay.
+4. _copy_subset: count edges excluded by missing endpoints; graph fixture crossing the boundary.
+5. schema.initialize_schema: version and transactionally migrate state; simulate rollback.
+6. rebuild_fts_indexes: compare index/table counts and search before/after rebuild.
+7. paths: split packaged defaults from mutable state; test read-only install.
+8. PerfTracker.summary: report observation window and dropped items; ring rollover fixture.
+9. _percentile: specify interpolation on empty and small windows; check handwritten quantiles.
+10. locustfile._get_core: separate warm-up from latency; verify measurement provenance.
+
+## 2026-12-17
+
+1. README technical specs: turn quantization claims into a reproducibility table with model revision, quantizer, hardware and corpus; verify that unsupported fields render as unmeasured.
+2. README forge onboarding: separate design commitments from currently reproducible artifacts in a status table; verify each artifact link against the pinned release.
+
+## 2026-12-18
+
+1. README technical specs: add a comparison rubric that treats context capacity and measured quality as different fields; have missing measurements render unknown.
+2. README project entry: annotate each named pillar with one linked reproducible demo or a planned status; check links and status values.
+
+## 2026-12-19
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. README specs: separate proposed hardware tiers by minimum functionality, then check a headline claim never implies a tier not listed.
+2. README license section: add a distribution manifest template distinguishing source, model and evaluation inputs; check unknown licenses remain explicitly unknown.
+
+## 2026-12-20
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. README Technical Specs: split a claimed optimization into quantization, runtime and benchmark evidence rows; verify each claim points to an artifact or is marked a target rather than implying an implemented result.
+2. README Join the Forge: add a minimal feedback template for reproducing quality and throughput claims, with model/version and token counts; check two toy submissions can be distinguished without requesting user data.
+
+## 2026-12-21
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. README The Manifesto: give the phrase “Cognitive Exoskeleton” a small example of the same request with and without a deterministic steering layer; label it illustrative and check the example does not imply a measured quality claim.
+2. README image markup: preserve the opening illustrations in offline exports using repo-relative links and meaningful alt labels; check a clean checkout's text and image references without access to the development branch URL.
+
+## 2026-12-22
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. README Technical Specs token budget: split model-generated tokens from retrieved context and retry totals in a prospective per-turn measurement contract, making the stated internal-token budget independently testable; compare a single-pass and one-retry synthetic trace.
+2. README Fragment Salvage pillar: specify a no-fragment-accepted outcome and define that as distinct from an empty successful response; check an intentionally unusable candidate set in a future scaffold fixture.
+3. README Self-Reliance pillar: add an explicit offline startup and degraded-mode acceptance contract for unavailable optional models; check a mocked backend registry with the primary model missing and fallback available.
+
+## 2026-12-23
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. README Rune-Forged Precision: specify a minimal scaffold input/output contract containing one observable constraint and a typed unknown outcome, separating scaffolding from generated prose; assess a synthetic turn with an absent required field.
+2. README Fragment Salvage: record the input fragment position and accepted edit provenance to make recomposed output auditable without retaining unnecessary complete conversations; test reordered synthetic fragments and compare expected attribution.
+3. README Technical Specs: provide a separate time-to-first-token and decode-rate acceptance row for CPU versus integrated backend, so the project can improve responsiveness without conflating throughput and startup; check a synthetic benchmark report with both phases.
+
+## 2026-12-24
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. README Fragment Salvage: define an explicit boundary between source fragments and linking text made by the recomposer, so a prospective test can identify a claim introduced by recomposition rather than the original snippets; compare a small invented two-fragment fixture.
+2. README Cognitive Exoskeleton: introduce a deterministic planning-budget exhaustion outcome allowing a concise partial response, distinct from an unbounded restart; use a toy turn where a scaffold step cannot fit.
+3. README Iron-Clad Efficiency: publish an experimental baseline comparing one plain generation with the same model and one scaffolded turn at matched total inference tokens, making gains distinguishable from extra computation; document the proposed acceptance metrics without claiming benchmark results.
+
+## 2026-12-25
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. README Technical Specs Token Budget: specify separate accounting for prompt ingestion, internal scaffolding, visible output and retries so the target internal generation allowance cannot be misread as full turn cost; validate a synthetic turn receipt with one correction.
+2. README Technical Specs Inference Backend: add an explicit fallback state distinguishing declared backend preference from a detected backend that actually satisfies a requested quantization mode; test a toy backend-capability table without hardware access.
+3. README Technical Specs Target Models: record a model compatibility manifest including tokenizer identity and supported context range separately from parameter count, preventing two similarly sized models from being treated interchangeably; validate two fictional model declarations.
+4. README Join the Forge deterministic personality consistency: define a paired evaluation that measures whether a changed real fact is adopted while style remains stable, rather than rewarding verbatim repetition; use two invented scenarios with different observations and the same intended style.
+
+## 2026-12-26
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. benchmarks/flake_discipline.py census_row_problems: require a mapping for spreads and a list for differing_metrics before aggregating, returning targeted diagnostics instead of exceptions; exercise scalar and correctly structured toy inputs.
+2. benchmarks/flake_discipline.py census_row_problems: verify each differing metric is present in the measured metric set, avoiding a quarantine reason referencing unavailable proof; validate a synthetic unmatched metric name.
+3. benchmarks/flake_discipline.py census_row_problems: reject nonfinite and negative spread measurements as malformed rather than interpreting them as normal repeat variance; use toy NaN, negative and zero spread values.
+4. benchmarks/flake_discipline.py census_row_problems: distinguish an unmeasured spread from an exactly zero spread, making deterministic classification require affirmative measurements; compare a missing value with a real zero fixture.
+5. benchmarks/flake_discipline.py flake_report_problems: check differing_values has two genuinely distinct observations rather than merely being truthy, preventing no-change records from satisfying the evidence shape; test repeated versus distinct synthetic values.
+6. benchmarks/flake_discipline.py excluded_row_problems: validate baseline and metric identifiers are nonempty strings before composing label, making incomplete exclusions discoverable; exercise absent, empty and valid labels.
+7. benchmarks/flake_discipline.py FLAKE_REPORTS: add explicit historical versus current classification provenance to retroactively filed evidence, avoiding interpretation of historical anecdotes as new live test measurements; verify a synthetic render distinguishes historical and newly observed records.
+
+## 2026-12-27
+
+Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/1349d76e7931740c1f3781de3db595ca8af51586); active.
+
+1. benchmarks/benchmark_profiles.py ProfileBenchmark._aggregate: keep original query/result association when filtering failed turns before calculating adequacy against per-query minima, restoring correct denominator membership; test three distinct word minima with the middle turn failed.
+2. benchmarks/benchmark_profiles.py ProfileBenchmark.run: distinguish None (default queries) from explicit empty query list and give the latter a clear no-observations result; assert a fake core sees zero measured calls when explicitly given an empty list.
+3. benchmarks/benchmark_profiles.py ProfileBenchmark.run: count warm-up failures separately from measured failures, making a cold-start caveat visible rather than silently suppressing it; use a fake core with a failing warm-up and successful measured calls.
+4. benchmarks/benchmark_profiles.py TurnResult: use an explicit success flag or typed failure kind instead of inferring success from truthiness of exception text, so an exception with an empty string still counts as a failure; test a stub raising an empty-message exception.
+5. benchmarks/benchmark_profiles.py known_profile_ids: distinguish absent profile directory from present empty directory and offer a clear diagnostic rather than permitting any profile ID in an installation without profiles; test both filesystem fixtures.
+6. benchmarks/benchmark_profiles.py ProfileBenchmark._aggregate: expose effective latency sample count and failed-turn latency separately, preserving comparability when successes have a shorter tail than timeouts; test successful 10ms and failed 500ms observations.
+7. benchmarks/benchmark_profiles.py ProfileBenchmark._run_turn: mark confidence as unmeasured when score data is missing and report its coverage instead of mixing missing scores with actual zero; test missing scores and explicitly zero composite.
+8. benchmarks/benchmark_profiles.py ProfileBenchmark._aggregate: distinguish a citation-present rate from independently validated citation correctness in its result contract, retaining a deprecated compatibility field if necessary; verify a stub with a nonempty but unsupported citation does not imply correctness.
