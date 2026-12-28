@@ -107,3 +107,16 @@ Default branch `development` at [`1349d76e7931`](https://github.com/hrabanazviki
 6. benchmarks/benchmark_profiles.py ProfileBenchmark._aggregate: expose effective latency sample count and failed-turn latency separately, preserving comparability when successes have a shorter tail than timeouts; test successful 10ms and failed 500ms observations.
 7. benchmarks/benchmark_profiles.py ProfileBenchmark._run_turn: mark confidence as unmeasured when score data is missing and report its coverage instead of mixing missing scores with actual zero; test missing scores and explicitly zero composite.
 8. benchmarks/benchmark_profiles.py ProfileBenchmark._aggregate: distinguish a citation-present rate from independently validated citation correctness in its result contract, retaining a deprecated compatibility field if necessary; verify a stub with a nonempty but unsupported citation does not imply correctness.
+
+## 2026-12-28
+
+Default branch `development` at [`61ab8f2f175e`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/61ab8f2f175eabc10701025b4da7ed7e1aaaf37c); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static analysis.
+
+1. benchmarks/flake_discipline.py rerun_record_problems: require the linked flake report to cover the same baseline or suite identifier as the rerun record, rather than merely resolving its ID; test mismatched and matching fictional reports.
+2. benchmarks/flake_discipline.py rerun_record_problems: validate first_outcome is supplied and distinguish recorded same-outcome confirmation from changed outcome requiring a flake report, so absence cannot masquerade as comparison; test missing first outcome and genuine differing outcome.
+3. benchmarks/flake_discipline.py rerun_record_problems: reject ambiguous duplicate report IDs before linkage, preserving provenance of a unique cause review; test two synthetic reports sharing an identifier.
+4. benchmarks/benchmark_profiles.py known_profile_ids: explicitly sort profile IDs after extracting from disk and assert report ordering is stable across filesystem enumeration order; compare mock directory orders.
+
+Limitations: Read-only pinned source and cumulative proposal comparison; proposals only; no tests run.
