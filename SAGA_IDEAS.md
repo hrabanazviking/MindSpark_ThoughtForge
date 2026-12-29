@@ -120,3 +120,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static a
 4. benchmarks/benchmark_profiles.py known_profile_ids: explicitly sort profile IDs after extracting from disk and assert report ordering is stable across filesystem enumeration order; compare mock directory orders.
 
 Limitations: Read-only pinned source and cumulative proposal comparison; proposals only; no tests run.
+
+## 2026-12-29
+
+Default branch `development` at [`59cd294d7140`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/59cd294d7140279e31548aeb02c7e358c3532c0b); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: benchmarks/cost_panel.py and quant_panel.py.
+
+1. benchmarks/cost_panel.py timing_problems: reject nonfinite time values explicitly rather than relying on positive comparisons; validate NaN, infinity and ordinary timing summaries.
+2. benchmarks/cost_panel.py timing_problems: require mean as well as median to lie within the sample min/max bounds, making malformed summaries distinguishable from measured ones; use a synthetic out-of-range mean.
+3. benchmarks/cost_panel.py cell_problems: validate required keys and scalar types before computing budget or sharpness, returning accumulated problems instead of uncaught missing/type exceptions; exercise small malformed and valid rows.
+4. benchmarks/cost_panel.py cell_problems: explicitly require budget and unit counts to be integral and non-Boolean, preserving interpretable cost denominators; fixture fractional, Boolean and integer counts.
+5. benchmarks/cost_panel.py cell_problems: require finite sharpness before numerical tolerance comparison, so nonfinite results do not receive an accidental pass; use synthetic NaN and finite expected number.
+6. benchmarks/cost_panel.py compute_cost_rows: materialize requested profile/suite iterables once, avoiding exhaustion when an iterator is consumed for facts and then rows; compare tuple and generator input results.
+7. benchmarks/cost_panel.py compute_cost_rows: reject duplicate explicit suite keys and profile keys to prevent inflated matrix coverage, using a duplicate selection and a full unique control.
+8. benchmarks/cost_panel.py measure_timing: attach measurement-run identity or isolate event labels when a reusable PerfTracker is provided, preventing prior same-label samples from being attributed to this run; use prefilled tracker fixture.
+9. benchmarks/cost_panel.py sharpness_for: expose the unmeasurable zero-budget status separately from the legacy numeric return for reporting, avoiding an apparent zero efficiency when the denominator did not exist; test zero budget versus true zero score.
+10. benchmarks/cost_panel.py compute_cost_rows: report unknown suite or profile selection before invoking any expensive suite runner, so invalid combinations have no incidental benchmark work; use mock runner invocation counters.
+
+Limitations: Static source review only; no tests executed or code changed.
