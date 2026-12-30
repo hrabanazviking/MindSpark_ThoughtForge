@@ -139,3 +139,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: benchma
 10. benchmarks/cost_panel.py compute_cost_rows: report unknown suite or profile selection before invoking any expensive suite runner, so invalid combinations have no incidental benchmark work; use mock runner invocation counters.
 
 Limitations: Static source review only; no tests executed or code changed.
+
+
+## 2026-12-30
+
+Default branch `development` at [`c8447562eafd`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/c8447562eafd2ec5e7c3076de248ef459ccbe7a9); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static review: src/thoughtforge/utils/retry.py, src/thoughtforge/utils/perf.py, src/thoughtforge/utils/paths.py; cumulative SAGA_IDEAS.md reviewed.
+
+1. **src/thoughtforge/utils/retry.py CircuitBreaker.allow_request** — Reserve a single half-open probe under the breaker lock instead of accepting every half-open caller.
+   - Payoff: Matches documented one-probe behavior under concurrent load.
+   - Check: Two threads compete after expiry; exactly one is admitted.
+2. **src/thoughtforge/utils/retry.py retry** — Recheck admission between retry attempts when the previous attempt opens the circuit.
+   - Payoff: A single retry loop cannot defeat overload backoff.
+   - Check: Stub failure threshold of one and assert one actual backend call.
+3. **src/thoughtforge/utils/retry.py CircuitBreaker.record_success/record_failure** — Associate outcome with a reservation generation to ignore stale in-flight results after reset or state transition.
+   - Payoff: Old completions cannot close a newer failing circuit.
+   - Check: Simulate reset and late success from prior generation.
+4. **src/thoughtforge/utils/retry.py retry** — Validate attempts is positive integral and non-Boolean at decorator construction.
+   - Payoff: Zero attempts do not silently return None from an unused wrapper.
+   - Check: Table-test zero, Boolean, fractional and positive values.
+5. **src/thoughtforge/utils/retry.py exponential** — Bound exponent calculation before evaluating very large powers and validate base/wait inputs.
+   - Payoff: Backoff remains bounded for unusual configuration without giant arithmetic.
+   - Check: Pure test large attempt index and finite ordinary cap.
+6. **src/thoughtforge/utils/retry.py retry** — Validate each injected backoff result is finite and nonnegative before sleep and produce actionable diagnostic.
+   - Payoff: Malformed policy cannot cause secondary sleep failure.
+   - Check: Stub backoff NaN, negative and zero values.
+7. **src/thoughtforge/utils/perf.py PerfTracker.summary** — Define last_n=0 as empty explicitly and reject negative windows.
+   - Payoff: Avoids surprising whole-buffer reports due to negative-zero slicing.
+   - Check: Record three fake timings and test zero, one, negative, all.
+8. **src/thoughtforge/utils/perf.py PerfTracker.record** — Reject nonfinite or negative elapsed duration at admission.
+   - Payoff: Latency statistics remain interpretable.
+   - Check: Synthetic NaN, negative, zero and positive events.
+9. **src/thoughtforge/utils/perf.py PerfTracker.record** — Snapshot supplied metadata rather than retaining caller's mutable dictionary.
+   - Payoff: Later caller edits cannot rewrite an already observed event.
+   - Check: Mutate nested synthetic metadata after recording and compare.
+10. **src/thoughtforge/utils/paths.py get_project_root** — Verify identity of discovered pyproject before caching the nearest parent, and distinguish explicit fallback from canonical root.
+   - Payoff: Installed packages in an unrelated workspace will not quietly treat its project as ThoughtForge.
+   - Check: Synthetic parent nesting with wrong and matching project markers.
+
+Coverage note: Static sample only; no tests executed or source changed.
+
