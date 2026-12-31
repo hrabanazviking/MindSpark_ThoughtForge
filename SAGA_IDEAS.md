@@ -180,3 +180,31 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static
 
 Coverage note: Static sample only; no tests executed or source changed.
 
+
+
+## 2026-12-31
+
+Default branch `development` at [`98736870e390`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/98736870e3909312975ee98f36be648aab3476dc); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/thoughtforge/utils/paths.py get_project_root** — Add explicit root resolver dependency for tests and independently configured installations
+   - Payoff: Avoids shared module cache forcing unrelated test workspaces together
+   - Check: Resolve two temporary roots independently
+2. **src/thoughtforge/utils/paths.py get_data_dir** — Separate path discovery from directory creation in optional read-only mode
+   - Payoff: Inspection of installed layout need not mutate filesystem
+   - Check: Check nonexistent data path before and after read-only resolution
+3. **src/thoughtforge/utils/paths.py get_logs_dir** — Separate writable log location from read-only package resources
+   - Payoff: Supports installed package with unwritable program tree
+   - Check: Mock readonly resource tree and writable runtime directory
+4. **src/thoughtforge/utils/paths.py get_embeddings_dir** — Return actionable typed diagnostic when an existing path is a regular file
+   - Payoff: Clarifies path collision instead of incidental mkdir exception
+   - Check: Use temp path occupied by file and valid directory
+5. **src/thoughtforge/utils/paths.py get_knowledge_reference_dir** — Expose reference discovery result including absence independently of database runtime location
+   - Payoff: UI can explain unavailable bundled knowledge
+   - Check: Fixture missing reference folder and present reference folder
+6. **src/thoughtforge/utils/paths.py get_hardware_profiles_dir** — Add non-mutating inventory receipt of resolved path and available profile files
+   - Payoff: Improves diagnostics without claiming hardware support
+   - Check: Mock empty, populated and missing profile directories
+
+Coverage note: 6 qualifying public proposals; bounded sample, no code changes or tests executed.
