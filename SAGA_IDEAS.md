@@ -208,3 +208,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Mock empty, populated and missing profile directories
 
 Coverage note: 6 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `development` at [`76e81341d969`](https://github.com/hrabanazviking/MindSpark_ThoughtForge/tree/76e81341d969d75439d5d84540eb29bac4215d7d); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **benchmarks/benchmark_profiles.py _run_turn** — Confidence domain: Mark nonfinite or out-of-domain composite score invalid in a separate result diagnostic.
+   - Payoff: Preserves meaningful aggregate quality.
+   - Check: Stub NaN, infinity, valid zero and one..
+2. **benchmarks/benchmark_profiles.py BenchmarkResult.summary** — Quality thresholds: Generate displayed thresholds from the same configured target constants used to judge status.
+   - Payoff: Summary cannot contradict modified targets.
+   - Check: Override threshold on synthetic result and compare text and verdict..
+3. **benchmarks/benchmark_profiles.py ProfileBenchmark.run** — Warm-up range: Validate warm_up_turns as nonnegative integral count before invocation.
+   - Payoff: Avoids silent omitted warm-up on malformed negative count.
+   - Check: Mock negative, boolean, zero and positive count..
+4. **benchmarks/benchmark_profiles.py BenchmarkQuery** — Query identity: Add stable opaque case ID separate from query text and topic.
+   - Payoff: Supports comparable results when identical text appears in distinct intended cases.
+   - Check: Two synthetic duplicate texts with different minima..
+5. **benchmarks/benchmark_profiles.py BenchmarkResult** — Result consistency: Expose an invariant check for measured success+failure totals versus realized turn records.
+   - Payoff: Detects missing records during aggregation or deserialization.
+   - Check: Three mock records plus deliberately inconsistent total..
+6. **benchmarks/benchmark_profiles.py BenchmarkResult.p95_latency_ms** — Quantile convention: Name quantile estimation method and define single-sample behavior in report metadata.
+   - Payoff: Enables fair comparisons of small suites.
+   - Check: Hand-check identical, single and two-point synthetic latencies..
+7. **src/thoughtforge/utils/retry.py exponential** — Injectable jitter RNG: Allow caller-provided seeded RNG in benchmark/test mode while retaining production random default.
+   - Payoff: Deterministic backoff replay.
+   - Check: Compare mock sequence of jitter draws..
+8. **src/thoughtforge/utils/retry.py linear** — Capped wait contract: Validate step and maximum wait independently and define zero-step behavior at creation.
+   - Payoff: Clear configuration semantics.
+   - Check: Mock negative, nonfinite, zero and ordinary values..
+9. **src/thoughtforge/utils/retry.py CircuitBreaker.state** — Read-only diagnostics: Provide separate snapshot method that does not transition state on inspection.
+   - Payoff: Telemetry cannot consume or trigger a recovery transition.
+   - Check: Fake clock after expiry; snapshot then admission..
+10. **src/thoughtforge/utils/retry.py retry** — Fallback result receipt: Offer optional structured attempt and fallback disposition separate from legacy value-return API.
+   - Payoff: Callers can distinguish actual recovery from configured fallback.
+   - Check: Mock success and exhausted fallback returning same value..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
